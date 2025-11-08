@@ -1,0 +1,104 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Products - EcoShop{% endblock %}
+
+{% block body %}
+<div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1><i class="fas fa-box-open me-2"></i>Our Products</h1>
+        <div class="dropdown">
+            <button class="btn btn-outline-secondary dropdown-toggle" type="button" id="sortDropdown" data-bs-toggle="dropdown">
+                <i class="fas fa-sort me-1"></i> Sort By
+            </button>
+            <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="#">Price: Low to High</a></li>
+                <li><a class="dropdown-item" href="#">Price: High to Low</a></li>
+                <li><a class="dropdown-item" href="#">Most Popular</a></li>
+                <li><a class="dropdown-item" href="#">Newest First</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        {% for product in products %}
+        <div class="col-md-4 col-lg-3">
+            <div class="card h-100 shadow-sm">
+                {% if product.imageName %}
+                    <img src="{{ asset('asset/images/' ~ product.imageName) }}" 
+                         class="card-img-top p-3" 
+                         alt="{{ product.name }}"
+                         style="height: 200px; object-fit: contain;">
+                {% else %}
+                    <div class="text-center p-3 bg-light" style="height: 200px;">
+                        <i class="fas fa-image fa-5x text-muted mt-4"></i>
+                    </div>
+                {% endif %}
+                
+                <div class="card-body d-flex flex-column">
+                    <div class="d-flex justify-content-between align-items-start mb-2">
+                        <h5 class="card-title mb-0">
+                            <a href="{{ path('product_detail', {'id': product.id}) }}" 
+                               class="text-decoration-none text-dark">
+                                {{ product.name }}
+                            </a>
+                        </h5>
+                        {% if product.category %}
+                            <span class="badge bg-info">{{ product.category.name }}</span>
+                        {% endif %}
+                    </div>
+                    
+                    <p class="card-text text-truncate small text-muted mb-2">
+                        {{ product.description|default('No description available') }}
+                    </p>
+                    
+                    <div class="mt-auto">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <span class="h5 text-primary mb-0">${{ product.price|number_format(2) }}</span>
+                            <span class="text-warning small">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                                <i class="far fa-star"></i>
+                            </span>
+                        </div>
+                        
+                        <div class="d-grid gap-2">
+                            <a href="{{ path('product_detail', {'id': product.id}) }}" 
+                               class="btn btn-outline-primary">
+                               <i class="fas fa-eye me-1"></i> View
+                            </a>
+                            <a href="{{ path('add_to_cart', {'id': product.id}) }}" 
+                               class="btn btn-primary">
+                               <i class="fas fa-cart-plus me-1"></i> Add to Cart
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% else %}
+        <div class="col-12">
+            <div class="alert alert-info text-center">
+                <i class="fas fa-info-circle me-2"></i> No products found.
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- Pagination -->
+    <nav class="mt-5" aria-label="Page navigation">
+        <ul class="pagination justify-content-center">
+            <li class="page-item disabled">
+                <a class="page-link" href="#" tabindex="-1">Previous</a>
+            </li>
+            <li class="page-item active"><a class="page-link" href="#">1</a></li>
+            <li class="page-item"><a class="page-link" href="#">2</a></li>
+            <li class="page-item"><a class="page-link" href="#">3</a></li>
+            <li class="page-item">
+                <a class="page-link" href="#">Next</a>
+            </li>
+        </ul>
+    </nav>
+</div>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}My Profile{% endblock %}
+
+{% block body %}
+<div class="container mt-5">
+    <h1>Welcome, {{ user.firstName }} {{ user.lastName }}</h1>
+    <p><strong>Email:</strong> {{ user.email }}</p>
+    <p><strong>Roles:</strong> {{ user.roles|join(', ') }}</p>
+
+    <a href="{{ path('user_profile_edit') }}" class="btn btn-warning mt-3">Edit Profile</a>
+
+    <form method="post" action="{{ path('user_profile_delete') }}" onsubmit="return confirm('Are you sure you want to delete your account?');">
+        <input type="hidden" name="_token" value="{{ csrf_token('delete') }}">
+        <button class="btn btn-danger mt-3">Delete My Account</button>
+    </form>
+</div>
+{% endblock %}

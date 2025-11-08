@@ -1,0 +1,62 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ product.name }} - Details{% endblock %}
+
+{% block body %}
+<div class="container py-5">
+    <div class="card shadow">
+        <div class="row g-0">
+            <div class="col-md-6">
+                <div class="p-4">
+                    {% if product.imageName %}
+                        <img src="{{ asset('asset/images/' ~ product.imageName) }}" 
+                             class="img-fluid rounded-3 shadow-sm" 
+                             alt="{{ product.name }}">
+                    {% else %}
+                        <div class="bg-light rounded-3 d-flex align-items-center justify-content-center" style="height: 100%; min-height: 300px;">
+                            <i class="fas fa-image fa-5x text-muted"></i>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card-body p-4">
+                    <h1 class="h2 mb-3">{{ product.name }}</h1>
+                    
+                    <div class="d-flex align-items-center mb-4">
+                        <span class="h3 text-primary me-3">${{ product.price|number_format(2) }}</span>
+                        <span class="badge bg-success">
+                            <i class="fas fa-tag me-1"></i> {{ product.category.name }}
+                        </span>
+                    </div>
+                    
+                    {% if product.description %}
+                    <div class="mb-4">
+                        <h3 class="h5">Description</h3>
+                        <p class="text-muted">{{ product.description }}</p>
+                    </div>
+                    {% endif %}
+                    
+                    <div class="d-grid gap-3">
+                        <a href="{{ path('add_to_cart', {'id': product.id}) }}" 
+                           class="btn btn-primary btn-lg py-3">
+                           <i class="fas fa-cart-plus me-2"></i> Add to Cart
+                        </a>
+                        <a href="{{ path('product_list') }}" 
+                           class="btn btn-outline-secondary">
+                           <i class="fas fa-arrow-left me-2"></i> Back to Products
+                        </a>
+                    </div>
+                    
+                    <hr class="my-4">
+                    
+                    <div class="d-flex small text-muted">
+                        <span class="me-3"><i class="fas fa-box me-1"></i> In Stock</span>
+                        <span><i class="fas fa-shield-alt me-1"></i> Secure Payment</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

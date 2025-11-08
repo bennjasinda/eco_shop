@@ -1,0 +1,50 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ user.id ? 'Edit' : 'Add' }} User{% endblock %}
+
+{% block body %}
+<div class="container py-5">
+    <div class="card shadow">
+        <div class="card-header bg-primary text-white">
+            <h2 class="h4 mb-0">{{ user.id ? 'Edit' : 'Add' }} User</h2>
+        </div>
+        <div class="card-body">
+            {{ form_start(form) }}
+
+            <div class="mb-3">
+                {{ form_label(form.firstName) }}
+                {{ form_widget(form.firstName, {'attr': {'class': 'form-control'}}) }}
+                <div class="invalid-feedback">{{ form_errors(form.firstName) }}</div>
+            </div>
+
+            <div class="mb-3">
+                {{ form_label(form.lastName) }}
+                {{ form_widget(form.lastName, {'attr': {'class': 'form-control'}}) }}
+                <div class="invalid-feedback">{{ form_errors(form.lastName) }}</div>
+            </div>
+
+            <div class="mb-3">
+                {{ form_label(form.email) }}
+                {{ form_widget(form.email, {'attr': {'class': 'form-control'}}) }}
+                <div class="invalid-feedback">{{ form_errors(form.email) }}</div>
+            </div>
+
+            <div class="mb-3">
+                {{ form_label(form.password) }}
+                {{ form_widget(form.password, {'attr': {'class': 'form-control'}}) }}
+                <small class="form-text text-muted">Leave blank to keep current password</small>
+                <div class="invalid-feedback">{{ form_errors(form.password) }}</div>
+            </div>
+
+            <div class="mb-3">
+                {{ form_label(form.roles) }}
+                {{ form_widget(form.roles, {'attr': {'class': 'form-select'}}) }}
+                <div class="invalid-feedback">{{ form_errors(form.roles) }}</div>
+            </div>
+
+            <button class="btn btn-success btn-lg" type="submit">{{ user.id ? 'Update' : 'Add' }}</button>
+            {{ form_end(form) }}
+        </div>
+    </div>
+</div>
+{% endblock %}
